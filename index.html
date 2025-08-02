@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Downloader TikTok & Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-6 text-center text-blue-600">Downloader TikTok & Instagram</h1>
+    
+    <input id="videoUrl" type="text" placeholder="Masukkan URL Video TikTok/Instagram" class="w-full p-3 rounded-lg border border-gray-300 mb-4"/>
+
+    <button onclick="downloadVideo()" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg transition">
+      Download Tanpa Watermark
+    </button>
+
+    <div id="result" class="mt-6 hidden">
+      <p class="text-green-600 mb-2 font-semibold">Video siap diunduh:</p>
+      <a id="downloadLink" href="#" target="_blank" class="text-blue-500 underline">Klik di sini untuk download</a>
+    </div>
+  </div>
+
+  <script>
+    async function downloadVideo() {
+      const url = document.getElementById("videoUrl").value;
+      const resultDiv = document.getElementById("result");
+      const downloadLink = document.getElementById("downloadLink");
+
+      if (!url) {
+        alert("Masukkan URL terlebih dahulu");
+        return;
+      }
+
+      try {
+        // Contoh menggunakan API tidak resmi (pastikan Anda punya endpoint sendiri)
+        const res = await fetch(https://api.tikinsta.io/download?url=${encodeURIComponent(url)});
+        const data = await res.json();
+
+        if (data.success && data.download_url) {
+          downloadLink.href = data.download_url;
+          resultDiv.classList.remove("hidden");
+        } else {
+          alert("Gagal mengambil link download. Pastikan URL valid.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Terjadi kesalahan saat memproses.");
+      }
+    }
+  </script>
+</body>
+</html>
